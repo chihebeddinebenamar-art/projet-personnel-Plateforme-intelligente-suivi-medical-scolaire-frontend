@@ -1,0 +1,208 @@
+/**
+ * Boutons « Ajouter / Nouveau… » — style teal (basé sur ton image)
+ */
+.btn-educanet-add {
+	color: #ffffff;
+	background-color: #69aba4;
+	border-color: #5fa39c;
+}
+
+.btn-educanet-add:hover {
+	color: #ffffff;
+	background-color: #5fa39c;
+	border-color: #55968f;
+}
+
+.btn-educanet-add:focus,
+.btn-educanet-add:active {
+	color: #ffffff;
+	background-color: #55968f;
+	border-color: #4d8882;
+	box-shadow: 0 0 0 0.25rem rgba(105, 171, 164, 0.45);
+}
+
+/* Modale sans JavaScript (affichage via ancre #modal-… et :target) */
+.educanet-modal {
+	display: none;
+	position: fixed;
+	inset: 0;
+	z-index: 1055;
+	align-items: center;
+	justify-content: center;
+	padding: 0.75rem;
+}
+
+.educanet-modal:target {
+	display: flex;
+}
+
+/* Ouverture sans ancre (ex. après redirection POST où le # peut être perdu) */
+.educanet-modal.educanet-modal--visible {
+	display: flex;
+}
+
+.educanet-modal__scrim {
+	position: absolute;
+	inset: 0;
+	background: rgba(33, 37, 41, 0.5);
+	cursor: default;
+}
+
+.educanet-modal__panel {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	max-width: min(58rem, 97vw);
+	max-height: min(76vh, calc(100vh - 2rem));
+	overflow: auto;
+	border-radius: 0.5rem;
+	box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.2);
+}
+
+/* Modales larges : plus large en horizontal, moins haut en vertical (défilement dans le panneau) */
+.educanet-modal__panel--wide {
+	width: min(99vw, 128rem);
+	max-width: min(99vw, 128rem);
+	max-height: min(72vh, calc(100vh - 1.5rem));
+}
+
+/* Variante plus grande pour les écrans riches (ex. carnet médical). */
+.educanet-modal__panel--xwide {
+	width: min(99vw, 150rem);
+	max-width: min(99vw, 150rem);
+	max-height: min(84vh, calc(100vh - 1rem));
+}
+
+/* Forcer une largeur confortable pour le modal carnet médical. */
+#modal-carnet-eleve .educanet-modal__panel,
+#modal_carnet_eleve .educanet-modal__panel {
+	width: 67vw !important;
+	max-width: 67vw !important;
+	max-height: 68vh !important;
+}
+
+/* Décaler le modal carnet vers la droite pour compenser la sidebar. */
+#modal-carnet-eleve.educanet-modal,
+#modal_carnet_eleve.educanet-modal {
+	justify-content: flex-start;
+	padding-left: calc(16rem + 1rem);
+}
+
+@media (max-width: 1200px) {
+	#modal-carnet-eleve.educanet-modal,
+	#modal_carnet_eleve.educanet-modal {
+		justify-content: center;
+		padding-left: 0.75rem;
+	}
+}
+
+/*
+ * Tableaux dans modale large : ne pas écraser les colonnes (ex. « Prochaine » tronquée).
+ * La largeur suit le contenu ; défilement horizontal si nécessaire.
+ */
+.educanet-modal__panel--wide .table-responsive {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+.educanet-modal__panel--xwide .table-responsive {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+.educanet-modal__panel--wide .table-responsive > .table {
+	width: max-content;
+	min-width: 100%;
+	table-layout: auto;
+}
+
+.educanet-modal__panel--xwide .table-responsive > .table {
+	width: max-content;
+	min-width: 100%;
+	table-layout: auto;
+}
+
+.educanet-modal__close {
+	position: absolute;
+	top: 0.75rem;
+	right: 0.75rem;
+	z-index: 2;
+	width: 2rem;
+	height: 2rem;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 1.25rem;
+	line-height: 1;
+	text-decoration: none;
+	color: #6c757d;
+	border-radius: 0.25rem;
+}
+
+.educanet-modal__close:hover {
+	color: #212529;
+	background: rgba(0, 0, 0, 0.05);
+}
+
+/* Sidebar admin/infirmier: liens sans soulignement */
+#layout-menu .menu-link,
+#layout-menu .menu-link:hover,
+#layout-menu .menu-link:focus,
+#layout-menu .menu-link:active,
+#layout-menu .menu-link .text-truncate {
+	text-decoration: none !important;
+}
+
+/* Page connexion : carte centrée, cohérente avec le thème Educanet */
+.login-page-card {
+	max-width: 32rem;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.login-page-card .input-group-text {
+	background-color: rgba(105, 171, 164, 0.08);
+	border-color: rgba(67, 89, 113, 0.12);
+}
+
+.login-page-card .form-control:focus {
+	border-color: #69aba4;
+	box-shadow: 0 0 0 0.2rem rgba(105, 171, 164, 0.2);
+}
+
+/* Espace parent : navbar sur toute la largeur (sans bloc « detached » Sneat) */
+#layout-navbar-parent.layout-navbar {
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	border-radius: 0;
+	box-shadow: 0 0.125rem 0.375rem 0 rgba(34, 48, 62, 0.08);
+}
+
+/* demo.css n’ajoute pas de padding-top quand layout-without-menu : éviter le chevauchement avec la navbar fixe */
+html.layout-without-menu.layout-navbar-fixed .layout-wrapper:not(.layout-horizontal) .layout-page {
+	padding-top: 4.75rem !important;
+}
+
+/* Tableau de bord infirmier : 7 cartes KPI sur une seule ligne (≥ 1200px) */
+@media (min-width: 1200px) {
+	.infirmier-dashboard-kpi-7 {
+		flex-wrap: nowrap;
+	}
+	.infirmier-dashboard-kpi-7 > .col {
+		flex: 1 1 0;
+		min-width: 0;
+		max-width: none;
+		width: auto;
+	}
+	.infirmier-dashboard-kpi-7 .display-6 {
+		font-size: clamp(1.15rem, 1.9vw, 1.75rem);
+	}
+	.infirmier-dashboard-kpi-7 .card-body {
+		padding: 0.85rem 0.65rem;
+	}
+	.infirmier-dashboard-kpi-7 .text-muted.small.text-uppercase {
+		font-size: 0.58rem;
+		line-height: 1.2;
+	}
+}

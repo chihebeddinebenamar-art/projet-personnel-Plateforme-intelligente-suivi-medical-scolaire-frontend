@@ -1,0 +1,18 @@
+ .page-item.active .page-link, .page-item.active .page-link:hover, .page-item.active .page-link:focus, .pagination li.active>a:not(.page-link), .pagination li.active>a:not(.page-link):hover, .pagination li.active>a:not(.page-link):focus
+ {
+    background-color: var(--bs-secondary) !important;
+    border-color: var(--bs-secondary) !important;
+    color: #ddb892 !important ;
+}
+.page-item .page-link:hover, .page-item .page-link:focus, .pagination li>a:not(.page-link):hover, .pagination li>a:not(.page-link):focus {
+    background-color: var(--bs-secondary-bg-subtle) !important;
+    color: #fff !important;
+} 
+.form-check-input:checked {
+    background-color: var(--bs-secondary) !important;
+    border-color: var(--bs-secondary) !important;
+    box-shadow: var(--bs-secondary-bg-subtle) !important;
+}
+.page-item.active .page-link, .pagination li.active>a:not(.page-link) {
+    box-shadow: 0 .125rem .25rem 0 #e2caafbf !important; 
+}

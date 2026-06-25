@@ -1,0 +1,14 @@
+ .page-item.active .page-link, .page-item.active .page-link:hover, .page-item.active .page-link:focus, .pagination li.active>a:not(.page-link), .pagination li.active>a:not(.page-link):hover, .pagination li.active>a:not(.page-link):focus
+ {
+    background-color: var(--bs-light) !important;
+    border-color: var(--bs-light) !important;
+}
+.page-item .page-link:hover, .page-item .page-link:focus, .pagination li>a:not(.page-link):hover, .pagination li>a:not(.page-link):focus {
+    background-color: var(--bs-warning-bg-light) !important;
+    color: #fff !important;
+} 
+.form-check-input:checked {
+    background-color: var(--bs-light) !important;
+    border-color: var(--bs-light) !important;
+    box-shadow: var(--bs-light-bg-subtle) !important;
+}

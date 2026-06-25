@@ -1,0 +1,14 @@
+{
+  "lengthMenu": "Afficher _MENU_ éléments",
+  "search": "Rechercher :",
+  "info": "Affichage de _START_ à _END_ sur _TOTAL_ éléments",
+  "infoEmpty": "Aucun élément à afficher",
+  "infoFiltered": "(filtré de _MAX_ éléments au total)",
+  "zeroRecords": "Aucun résultat trouvé",
+  "paginate": {
+    "first": "Premier",
+    "last": "Dernier",
+    "next": "Suivant",
+    "previous": "Précédent"
+  }
+}

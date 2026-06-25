@@ -1,0 +1,2918 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xsd:schema elementFormDefault="qualified" version="1.0"
+	targetNamespace="http://www.educanet.tn.com/business/user/schema"
+	xmlns:tns="http://www.educanet.tn.com/business/user/schema"
+	xmlns:adress="http://www.educanet.tn.com/business/adress/schema"
+	xmlns:phone="http://www.educanet.tn.com/business/phone/schema"
+	xmlns:common="http://www.educanet.tn.com/business/common/schema"
+	xmlns:role="http://www.educanet.tn.com/business/role/schema"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:jaxb="https://jakarta.ee/xml/ns/jaxb" jaxb:version="3.0">
+
+	<xsd:annotation>
+		<xsd:appinfo>
+			<jaxb:schemaBindings>
+				<jaxb:package name="tn.educanet.business.ws.user" />
+			</jaxb:schemaBindings>
+		</xsd:appinfo>
+	</xsd:annotation>
+
+
+	<xsd:import
+		namespace="http://www.educanet.tn.com/business/common/schema"
+		schemaLocation="common.xsd" />
+	<xsd:import
+		namespace="http://www.educanet.tn.com/business/phone/schema"
+		schemaLocation="phone.xsd" />
+	<xsd:import
+		namespace="http://www.educanet.tn.com/business/adress/schema"
+		schemaLocation="adress.xsd" />
+	<xsd:import
+		namespace="http://www.educanet.tn.com/business/role/schema"
+		schemaLocation="role.xsd" />
+
+	<xsd:complexType name="Phone">
+		<xsd:sequence>
+			<xsd:element name="id" type="xsd:long" />
+			<xsd:element name="emmergencyPhone" type="xsd:boolean" />
+			<xsd:element name="phonename" type="xsd:string" />
+			<xsd:element name="countryCode" type="xsd:string" />
+			<xsd:element name="usercode" type="xsd:string" />
+			<xsd:element name="active" type="xsd:boolean" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="Adress">
+		<xsd:sequence>
+			<xsd:element name="id" type="xsd:long" />
+			<xsd:element name="adressname" type="xsd:string" />
+			<xsd:element name="streetname" type="xsd:string" />
+			<xsd:element name="cityname" type="xsd:string" />
+			<xsd:element name="codePostal" type="xsd:int" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+
+	<xsd:complexType name="Organization">
+		<xsd:sequence>
+			<xsd:element name="id" type="xsd:long" />
+			<xsd:element name="nameorg" type="xsd:string" />
+			<xsd:element name="type" type="xsd:string" />
+
+			<xsd:element name="facebookOrganization"
+				type="xsd:string" />
+			<xsd:element name="frGouvernorat" type="xsd:string" />
+			<xsd:element name="arGouvernorat" type="xsd:string" />
+			<xsd:element name="arabeNameorg" type="xsd:string" />
+			<xsd:element name="frAdress" type="xsd:string" />
+			<xsd:element name="arAdress" type="xsd:string" />
+			<xsd:element name="kissati" type="xsd:string" />
+			<xsd:element name="comments" type="xsd:string" />
+			
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="UserMinimumStudent">
+		<xsd:sequence>
+			<xsd:element name="id" type="xsd:long" />
+			<xsd:element name="firstName" type="xsd:string" />
+			<xsd:element name="middleName" type="xsd:string" />
+			<xsd:element name="lastName" type="xsd:string" />
+			<xsd:element name="arabeName" type="xsd:string" />
+			<xsd:element name="refName" type="xsd:string" />
+			<xsd:element name="reglement" type="xsd:string" />
+			<xsd:element name="errorId" type="xsd:int" />
+			<xsd:element name="errorMsg" type="xsd:string" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="UserProfil">
+		<xsd:sequence>
+			<xsd:element name="id" type="xsd:long" />
+			<xsd:element name="firstName" type="xsd:string" />
+			<xsd:element name="middleName" type="xsd:string" />
+			<xsd:element name="lastName" type="xsd:string" />
+
+			<xsd:element name="arabeName" type="xsd:string" />
+			<xsd:element name="refName" type="xsd:string" />
+
+			<xsd:element name="screenname" type="xsd:string" />
+			<xsd:element name="emailAdress" type="xsd:string" />
+			<xsd:element name="languageId" type="xsd:string" />
+			<xsd:element name="timeZone" type="xsd:string" />
+			<xsd:element name="birthDate" type="xsd:date" />
+			<xsd:element name="birthPlace" type="xsd:string" />
+			<xsd:element name="gender" type="xsd:string" />
+			<xsd:element name="photo" type="xsd:base64Binary" />
+			<xsd:element name="photoName" type="xsd:string" />
+			<xsd:element name="reglement" type="xsd:string" />
+			<xsd:element name="errorId" type="xsd:int" />
+			<xsd:element name="errorMsg" type="xsd:string" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="UserEdulink">
+		<xsd:sequence>
+			<xsd:element name="id" type="xsd:long" />
+			<xsd:element name="firstname" type="xsd:string" />
+			<xsd:element name="lastname" type="xsd:string" />
+			<xsd:element name="pathPhoto" type="xsd:string" />
+			<xsd:element name="errorId" type="xsd:int" />
+			<xsd:element name="errorMsg" type="xsd:string" />
+			<xsd:element name="roles">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="role" type="role:Role"
+							minOccurs="0" maxOccurs="unbounded" block="#all" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	
+	
+	
+	
+	<xsd:complexType name="UserSwitchAccount">
+		<xsd:sequence>
+			<xsd:element name="id" type="xsd:long" />
+			<xsd:element name="firstName" type="xsd:string" />
+			<xsd:element name="lastName" type="xsd:string" />
+			<xsd:element name="motpass" type="xsd:string" />
+			<xsd:element name="login" type="xsd:string" />
+			<xsd:element name="realPassword" type="xsd:string" />
+			<xsd:element name="passwordEncrypted" type="xsd:boolean" />
+			<xsd:element name="errorId" type="xsd:int" />
+			<xsd:element name="errorMsg" type="xsd:string" />
+			<xsd:element name="roles">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="role" type="role:Role"
+							minOccurs="0" maxOccurs="unbounded" block="#all" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="phones">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="phone" type="phone:Phone"
+							minOccurs="0" maxOccurs="unbounded" block="#all" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="organizations">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="Organization"
+							type="tns:Organization" minOccurs="0" maxOccurs="unbounded"
+							block="#all" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<!-- Update A USer Profile -->
+	<xsd:element name="UpdateUserProfileRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="id" type="xsd:long" />
+				<xsd:element name="firstName" type="xsd:string" />
+				<xsd:element name="middleName" type="xsd:string" />
+				<xsd:element name="lastName" type="xsd:string" />
+
+				<xsd:element name="arabeName" type="xsd:string" />
+				<xsd:element name="refName" type="xsd:string" />
+
+				<xsd:element name="screenname" type="xsd:string" />
+				<xsd:element name="emailAdress" type="xsd:string" />
+				<xsd:element name="languageId" type="xsd:string" />
+				<xsd:element name="timeZone" type="xsd:string" />
+				<xsd:element name="birthDate" type="xsd:date" />
+				<xsd:element name="birthPlace" type="xsd:string" />
+				<xsd:element name="gender" type="xsd:string" />
+				<xsd:element name="photo" type="xsd:base64Binary" />
+				<xsd:element name="photoName" type="xsd:string" />
+
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="UpdateUserProfileResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="User" type="tns:User" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+
+	<xsd:element name="UpdateUserPhotoRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="id" type="xsd:long" />
+
+				<xsd:element name="photo" type="xsd:base64Binary" />
+				<xsd:element name="photoName" type="xsd:string" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="UpdateUserPhotoResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="User" type="tns:User" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+
+
+	<xsd:complexType name="User">
+		<xsd:sequence>
+			<xsd:element name="id" type="xsd:long" />
+			<xsd:element name="firstName" type="xsd:string" />
+			<xsd:element name="middleName" type="xsd:string" />
+			<xsd:element name="lastName" type="xsd:string" />
+			<xsd:element name="arabeName" type="xsd:string" />
+			<xsd:element name="refName" type="xsd:string" />
+			<xsd:element name="screenname" type="xsd:string" />
+			<xsd:element name="emailAdress" type="xsd:string" />
+			<xsd:element name="languageId" type="xsd:string" />
+			<xsd:element name="timeZone" type="xsd:string" />
+			<xsd:element name="agreedToTermsOfUse" type="xsd:boolean" />
+			<xsd:element name="status" type="xsd:boolean" />
+			<xsd:element name="birthDate" type="xsd:date" />
+			<xsd:element name="birthPlace" type="xsd:string" />
+			<xsd:element name="age" type="xsd:int" />
+			<xsd:element name="birthDateString" type="xsd:string" />
+			<xsd:element name="gender" type="xsd:string" />
+			<xsd:element name="validityassistant" type="xsd:string" />
+			<xsd:element name="photo" type="xsd:base64Binary" />
+			<xsd:element name="photoName" type="xsd:string" />
+			<xsd:element name="couverturePhoto" type="xsd:string" />
+			<xsd:element name="pathPhoto" type="xsd:string" />
+			<xsd:element name="typedevice" type="xsd:int" />
+			<xsd:element name="reglement" type="xsd:string" />
+			<xsd:element name="errorId" type="xsd:int" />
+			<xsd:element name="errorMsg" type="xsd:string" />
+			<xsd:element name="roles">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="role" type="role:Role"
+							minOccurs="0" maxOccurs="unbounded" block="#all" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="phones">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="phone" type="phone:Phone"
+							minOccurs="0" maxOccurs="unbounded" block="#all" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="adresses">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="adress" type="adress:Adress"
+							minOccurs="0" maxOccurs="unbounded" block="#all" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:any namespace="##targetNamespace"
+				processContents="strict" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:appinfo>
+						<jaxb:property name="anyNs" />
+					</xsd:appinfo>
+				</xsd:annotation>
+			</xsd:any>
+			<xsd:any namespace="##other" processContents="lax"
+				minOccurs="0" maxOccurs="unbounded" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+
+
+
+	<!-- User Reference : Container to view User Mega-Data for the following 
+		services : View profile Or Update -->
+
+	<xsd:complexType name="UserReferance">
+		<xsd:sequence>
+			<xsd:element name="id" type="xsd:long" />
+			<xsd:element name="firstName" type="xsd:string" />
+			<xsd:element name="middleName" type="xsd:string" />
+			<xsd:element name="lastName" type="xsd:string" />
+			<xsd:element name="validityassistant" type="xsd:string" />
+			<xsd:element name="arabeName" type="xsd:string" />
+			<xsd:element name="refName" type="xsd:string" />
+
+			<xsd:element name="screenname" type="xsd:string" />
+			<xsd:element name="emailAdress" type="xsd:string" />
+			<xsd:element name="languageId" type="xsd:string" />
+			<xsd:element name="timeZone" type="xsd:string" />
+			<xsd:element name="birthDate" type="xsd:date" />
+			<xsd:element name="birthPlace" type="xsd:string" />
+			<xsd:element name="age" type="xsd:int" />
+			<xsd:element name="gender" type="xsd:string" />
+			<xsd:element name="photo" type="xsd:base64Binary" />
+			<xsd:element name="photoName" type="xsd:string" />
+			<xsd:element name="reglement" type="xsd:string" />
+			<xsd:element name="errorId" type="xsd:int" />
+			<xsd:element name="errorMsg" type="xsd:string" />
+			<xsd:element name="phones">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="phone" type="phone:Phone"
+							minOccurs="0" maxOccurs="unbounded" block="#all" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="adresses">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="adress" type="adress:Adress"
+							minOccurs="0" maxOccurs="unbounded" block="#all" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:any namespace="##targetNamespace"
+				processContents="strict" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:appinfo>
+						<jaxb:property name="anyNs" />
+					</xsd:appinfo>
+				</xsd:annotation>
+			</xsd:any>
+			<xsd:any namespace="##other" processContents="lax"
+				minOccurs="0" maxOccurs="unbounded" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="UserMessRef">
+		<xsd:sequence>
+			<xsd:element name="id" type="xsd:long" />
+			<xsd:element name="firstName" type="xsd:string" />
+			<xsd:element name="middleName" type="xsd:string" />
+			<xsd:element name="lastName" type="xsd:string" />
+			<xsd:element name="validityassistant" type="xsd:string" />
+			<xsd:element name="arabeName" type="xsd:string" />
+			<xsd:element name="refName" type="xsd:string" />
+			<xsd:element name="reglement" type="xsd:string" />
+			<xsd:element name="screenname" type="xsd:string" />
+			<xsd:element name="errorId" type="xsd:int" />
+			<xsd:element name="errorMsg" type="xsd:string" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="UserFrais">
+		<xsd:sequence>
+			<xsd:element name="id" type="xsd:long" />
+			<xsd:element name="firstName" type="xsd:string" />
+			<xsd:element name="lastName" type="xsd:string" />
+			<xsd:element name="lockout" type="xsd:boolean" />
+			<xsd:element name="birthDateString" type="xsd:string" />
+			<xsd:element name="reglement" type="xsd:string" />
+			<xsd:element name="birthPlace" type="xsd:string" />
+			<xsd:element name="errorId" type="xsd:int" />
+			<xsd:element name="errorMsg" type="xsd:string" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+
+	<xsd:complexType name="UserMinRefff">
+		<xsd:sequence>
+			<xsd:element name="id" type="xsd:long" />
+			<xsd:element name="firstName" type="xsd:string" />
+			<xsd:element name="middleName" type="xsd:string" />
+			<xsd:element name="lastName" type="xsd:string" />
+			<xsd:element name="arabeName" type="xsd:string" />
+			<xsd:element name="refName" type="xsd:string" />
+			<xsd:element name="validityassistant" type="xsd:string" />
+			<xsd:element name="lockout" type="xsd:boolean" />
+			<xsd:element name="birthDateString" type="xsd:string" />
+			<xsd:element name="gender" type="xsd:string" />
+			<xsd:element name="birthPlace" type="xsd:string" />
+			<xsd:element name="creationDate" type="xsd:date" />
+			<xsd:element name="typedevice" type="xsd:int" />
+			<xsd:element name="reglement" type="xsd:string" />
+			<xsd:element name="errorId" type="xsd:int" />
+			<xsd:element name="errorMsg" type="xsd:string" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="UserMinRef">
+		<xsd:sequence>
+			<xsd:element name="id" type="xsd:long" />
+			<xsd:element name="firstName" type="xsd:string" />
+			<xsd:element name="middleName" type="xsd:string" />
+			<xsd:element name="lastName" type="xsd:string" />
+			<xsd:element name="arabeName" type="xsd:string" />
+			<xsd:element name="refName" type="xsd:string" />
+			<xsd:element name="validityassistant" type="xsd:string" />
+			<xsd:element name="lockout" type="xsd:boolean" />
+			<xsd:element name="birthDateString" type="xsd:string" />
+			<xsd:element name="gender" type="xsd:string" />
+			<xsd:element name="birthPlace" type="xsd:string" />
+			<xsd:element name="creationDate" type="xsd:date" />
+			<xsd:element name="photo" type="xsd:base64Binary" />
+			<xsd:element name="loginIp" type="xsd:string" />
+			<xsd:element name="typedevice" type="xsd:int" />
+			<xsd:element name="reglement" type="xsd:string" />
+			<xsd:element name="errorId" type="xsd:int" />
+			<xsd:element name="errorMsg" type="xsd:string" />
+		</xsd:sequence>
+	</xsd:complexType>
+	
+	
+	<xsd:complexType name="UserLegere">
+		<xsd:sequence>
+			<xsd:element name="id" type="xsd:long" />
+			<xsd:element name="firstName" type="xsd:string" />
+			<xsd:element name="middleName" type="xsd:string" />
+			<xsd:element name="lastName" type="xsd:string" />
+			<xsd:element name="arabeName" type="xsd:string" />
+			<xsd:element name="refName" type="xsd:string" />
+			<xsd:element name="validityassistant" type="xsd:string" />
+			<xsd:element name="lockout" type="xsd:boolean" />
+			<xsd:element name="birthDateString" type="xsd:string" />
+			<xsd:element name="gender" type="xsd:string" />
+			<xsd:element name="birthPlace" type="xsd:string" />
+			<xsd:element name="creationDate" type="xsd:date" />
+			<xsd:element name="loginIp" type="xsd:string" />
+			<xsd:element name="typedevice" type="xsd:int" />
+			<xsd:element name="reglement" type="xsd:string" />
+			<xsd:element name="errorId" type="xsd:int" />
+			<xsd:element name="errorMsg" type="xsd:string" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="UserMinRefGallery">
+		<xsd:sequence>
+			<xsd:element name="id" type="xsd:long" />
+			<xsd:element name="firstName" type="xsd:string" />
+			<xsd:element name="middleName" type="xsd:string" />
+			<xsd:element name="lastName" type="xsd:string" />
+			<xsd:element name="arabeName" type="xsd:string" />
+			<xsd:element name="refName" type="xsd:string" />
+			<xsd:element name="validityassistant" type="xsd:string" />
+			<xsd:element name="lockout" type="xsd:boolean" />
+			<xsd:element name="birthDateString" type="xsd:string" />
+			<xsd:element name="gender" type="xsd:string" />
+			<xsd:element name="birthPlace" type="xsd:string" />
+			<xsd:element name="creationDate" type="xsd:date" />
+			<xsd:element name="loginIp" type="xsd:string" />
+			<xsd:element name="typedevice" type="xsd:int" />
+			<xsd:element name="reglement" type="xsd:string" />
+			<xsd:element name="errorId" type="xsd:int" />
+			<xsd:element name="errorMsg" type="xsd:string" />
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="Usernew3">
+		<xsd:sequence>
+			<xsd:element name="id" type="xsd:long" />
+
+			<xsd:element name="firstName" type="xsd:string" />
+			<xsd:element name="arabeName" type="xsd:string" />
+			<xsd:element name="Lockout" type="xsd:boolean" />
+			<xsd:element name="lastName" type="xsd:string" />
+			<xsd:element name="passwordEncrypted" type="xsd:boolean" />
+			<xsd:element name="Motpass" type="xsd:string" />
+			<xsd:element name="Login" type="xsd:string" />
+			<xsd:element name="reglement" type="xsd:string" />
+			<xsd:element name="realPassword" type="xsd:string" />
+			<xsd:element name="errorId" type="xsd:int" />
+			<xsd:element name="errorMsg" type="xsd:string" />
+			<xsd:element name="urlpw" type="xsd:string" />	
+			<xsd:element name="phones">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="phone" type="phone:PhoneSMS"
+							minOccurs="0" maxOccurs="unbounded" block="#all" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="UserSmsRef">
+		<xsd:sequence>
+			<xsd:element name="id" type="xsd:long" />
+			<xsd:element name="birthPlace" type="xsd:string" />
+			<xsd:element name="photo" type="xsd:base64Binary" />
+			<xsd:element name="photoName" type="xsd:string" />
+			<xsd:element name="emailAdress" type="xsd:string" />
+			<xsd:element name="firstName" type="xsd:string" />
+			<xsd:element name="middleName" type="xsd:string" />
+			<xsd:element name="lastName" type="xsd:string" />
+			<xsd:element name="Motpass" type="xsd:string" />
+			<xsd:element name="Login" type="xsd:string" />
+			<xsd:element name="typedevice" type="xsd:int" />
+			<xsd:element name="errorId" type="xsd:int" />
+			<xsd:element name="errorMsg" type="xsd:string" />
+
+			<xsd:element name="passwordEncrypted" type="xsd:boolean" />
+			<xsd:element name="reglement" type="xsd:string" />
+			<xsd:element name="phones">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="phone" type="phone:PhoneSMS"
+							minOccurs="0" maxOccurs="unbounded" block="#all" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+
+
+
+
+	<xsd:complexType name="UserLogRef">
+		<xsd:sequence>
+			<xsd:element name="id" type="xsd:long" />
+			<xsd:element name="firstName" type="xsd:string" />
+			<xsd:element name="middleName" type="xsd:string" />
+			<xsd:element name="validityassistant" type="xsd:string" />
+			<xsd:element name="lastName" type="xsd:string" />
+			<xsd:element name="arabeName" type="xsd:string" />
+			<xsd:element name="refName" type="xsd:string" />
+			<xsd:element name="reglement" type="xsd:string" />
+			<xsd:element name="errorId" type="xsd:int" />
+			<xsd:element name="errorMsg" type="xsd:string" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="UserMessage">
+		<xsd:sequence>
+			<xsd:element name="id" type="xsd:long" />
+			<xsd:element name="firstName" type="xsd:string" />
+			<xsd:element name="lastName" type="xsd:string" />
+			<xsd:element name="Lockout" type="xsd:boolean" />
+			<xsd:element name="reglement" type="xsd:string" />
+			<xsd:element name="errorId" type="xsd:int" />
+			<xsd:element name="errorMsg" type="xsd:string" />
+			<xsd:element name="organizations">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="Organization"
+							type="tns:Organization" minOccurs="0" maxOccurs="unbounded"
+							block="#all" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="roles">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="role" type="role:Role"
+							minOccurs="0" maxOccurs="unbounded" block="#all" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+
+
+	<xsd:complexType name="LoginOutcome">
+		<xsd:sequence>
+			<xsd:element name="user" type="tns:UserLogRef" />
+			<xsd:element name="status" type="xsd:string" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:element name="EducanetLoginRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="role" type="common:ROLE" />
+				<xsd:element name="username" type="xsd:string" />
+				<xsd:element name="password" type="xsd:string" />
+				<xsd:element name="organizationName" type="xsd:string" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="EducanetLoginResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="LoginOutcome" type="tns:LoginOutcome" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+
+
+
+
+	<xsd:element name="EducanetAdvancedLoginRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="Username" type="xsd:string" />
+				<xsd:element name="Password" type="xsd:string" />
+				<xsd:element name="OrganizationName" type="xsd:string" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="EducanetAdvancedLoginResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="LoginOutcome"
+					type="tns:LoginOutcomeAdvanced" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:complexType name="LoginOutcomeAdvanced">
+		<xsd:sequence>
+			<xsd:element name="Roles">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="Role" type="role:Role"
+							minOccurs="1" maxOccurs="4" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="User" type="tns:UserLogRef" />
+			<xsd:element name="Status" type="xsd:string" />
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- User List : for Major-data View -->
+	<xsd:complexType name="UserList">
+		<xsd:sequence>
+			<xsd:element name="firstName" type="xsd:string" />
+			<xsd:element name="middleName" type="xsd:string" />
+			<xsd:element name="lastName" type="xsd:string" />
+			<xsd:element name="validityassistant" type="xsd:string" />
+			<xsd:element name="arabeName" type="xsd:string" />
+			<xsd:element name="refName" type="xsd:string" />
+
+			<xsd:element name="screenname" type="xsd:string" />
+			<xsd:element name="emailAdress" type="xsd:string" />
+			<xsd:element name="languageId" type="xsd:string" />
+			<xsd:element name="timeZone" type="xsd:string" />
+			<xsd:element name="birthDate" type="xsd:date" />
+			<xsd:element name="birthPlace" type="xsd:string" />
+			<xsd:element name="age" type="xsd:int" />
+			<xsd:element name="gender" type="xsd:string" />
+			<xsd:element name="errorId" type="xsd:int" />
+			<xsd:element name="errorMsg" type="xsd:string" />
+			<xsd:any namespace="##targetNamespace"
+				processContents="strict" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:appinfo>
+						<jaxb:property name="anyNs" />
+					</xsd:appinfo>
+				</xsd:annotation>
+			</xsd:any>
+			<xsd:any namespace="##other" processContents="lax"
+				minOccurs="0" maxOccurs="unbounded" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:element name="GetUserRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="id" type="xsd:long" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="GetUserResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="User" type="tns:User" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+
+	<xsd:element name="UpdateValidityAssistantRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="Iduser" type="xsd:long" />
+				<xsd:element name="validity" type="xsd:string" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="UpdateValidityAssistantResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="User" type="tns:User" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+
+	<xsd:element name="StartEducanetRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="id" type="xsd:long" />
+				<xsd:element name="agreedToTermsOfUse"
+					type="xsd:boolean" />
+				<xsd:element name="oldPassowrd" type="xsd:string" />
+				<xsd:element name="newPassword" type="xsd:string" />
+				<xsd:element name="reminderQueryQuestion"
+					type="xsd:string" />
+				<xsd:element name="reminderQueryAnswer"
+					type="xsd:string" />
+				<xsd:element name="userCountryCode" type="xsd:string" />
+				<xsd:element name="phoneNumber" type="xsd:string" />
+				<xsd:element name="adressMail" type="xsd:string" />
+				<xsd:element name="phoneId" type="xsd:long" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="StartEducanetResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="User" type="tns:User" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+
+
+
+	<xsd:element name="UpdateAfterFirstLoginRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="id" type="xsd:long" />
+				<xsd:element name="agreedToTermsOfUse"
+					type="xsd:boolean" />
+				<xsd:element name="oldPassowrd" type="xsd:string" />
+				<xsd:element name="newPassword" type="xsd:string" />
+				<xsd:element name="reminderQueryQuestion"
+					type="xsd:string" />
+				<xsd:element name="reminderQueryAnswer"
+					type="xsd:string" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="UpdateAfterFirstLoginResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="User" type="tns:User" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="UpdateUserRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="id" type="xsd:long" />
+				<xsd:element name="languageId" type="xsd:string" />
+				<xsd:element name="timeZone" type="xsd:string" />
+				<xsd:element name="oldPassowrd" type="xsd:string" />
+				<xsd:element name="newPassword" type="xsd:string" />
+				<xsd:element name="reminderQueryQuestion"
+					type="xsd:string" />
+				<xsd:element name="reminderQueryAnswer"
+					type="xsd:string" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="UpdateUserResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="User" type="tns:User" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="UpdateRenouvellementRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="id" type="xsd:long" />
+				<xsd:element name="loginIp" type="xsd:string" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="UpdateRenouvellementResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="User" type="tns:UserMessRef" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="ListMessReceiversRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="PageNumber" type="xsd:int" />
+				<xsd:element name="PageSize" type="xsd:int" />
+				<xsd:element name="OrderBy" type="xsd:string" />
+				<xsd:element name="OrderDir" type="common:SortDirection"
+					block="#all" />
+
+				<xsd:element name="roleid" type="xsd:long" />
+				<xsd:element name="orgname" type="xsd:string" />
+				<xsd:element name="screenName" type="xsd:string" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="ListMessReceiversResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="Results">
+					<xsd:complexType>
+						<xsd:sequence>
+							<xsd:element name="User" type="tns:ListUser"
+								minOccurs="0" maxOccurs="unbounded" />
+						</xsd:sequence>
+					</xsd:complexType>
+				</xsd:element>
+				<xsd:element name="TotalResults" type="xsd:long" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:complexType name="ListUser">
+		<xsd:complexContent>
+			<xsd:extension base="tns:UserMessRef">
+				<xsd:sequence>
+					<xsd:any namespace="##targetNamespace"
+						processContents="strict" minOccurs="0" maxOccurs="unbounded">
+						<xsd:annotation>
+							<xsd:appinfo>
+								<jaxb:property name="anyNs" />
+							</xsd:appinfo>
+						</xsd:annotation>
+					</xsd:any>
+					<xsd:any namespace="##other" processContents="lax"
+						minOccurs="0" maxOccurs="unbounded" />
+				</xsd:sequence>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	
+	
+
+	<xsd:complexType name="ListUserSwitchAccount">
+		<xsd:complexContent>
+			<xsd:extension base="tns:UserSwitchAccount">
+				<xsd:sequence>
+					<xsd:any namespace="##targetNamespace"
+						processContents="strict" minOccurs="0" maxOccurs="unbounded">
+						<xsd:annotation>
+							<xsd:appinfo>
+								<jaxb:property name="anyNs" />
+							</xsd:appinfo>
+						</xsd:annotation>
+					</xsd:any>
+					<xsd:any namespace="##other" processContents="lax"
+						minOccurs="0" maxOccurs="unbounded" />
+				</xsd:sequence>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+
+
+	<xsd:complexType name="UserLogHistory">
+		<xsd:sequence>
+			<xsd:element name="id" type="xsd:long" />
+			<xsd:element name="logsPerMonth" type="xsd:int" />
+			<xsd:element name="user" type="tns:UserMinRef" />
+			<xsd:element name="monthIndex" type="xsd:int" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+
+	<xsd:complexType name="ListUserLogHistory">
+		<xsd:complexContent>
+			<xsd:extension base="tns:UserLogHistory">
+				<xsd:sequence>
+					<xsd:any namespace="##targetNamespace"
+						processContents="strict" minOccurs="0" maxOccurs="unbounded">
+						<xsd:annotation>
+							<xsd:appinfo>
+								<jaxb:property name="anyNs" />
+							</xsd:appinfo>
+						</xsd:annotation>
+					</xsd:any>
+					<xsd:any namespace="##other" processContents="lax"
+						minOccurs="0" maxOccurs="unbounded" />
+				</xsd:sequence>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+	<xsd:element name="ListULHRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="roleid" type="xsd:long" />
+				<xsd:element name="userId" type="xsd:long" />
+				<xsd:element name="orgname" type="xsd:string" />
+				<xsd:element name="Role" type="common:ROLE" />
+				<xsd:element name="monthindex" type="xsd:int" />
+				<xsd:element name="year" type="xsd:int" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="ListULHResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="Results">
+					<xsd:complexType>
+						<xsd:sequence>
+							<xsd:element name="UserLogHistory"
+								type="tns:ListUserLogHistory" minOccurs="0"
+								maxOccurs="unbounded" />
+						</xsd:sequence>
+					</xsd:complexType>
+				</xsd:element>
+				<xsd:element name="TotalResults" type="xsd:long" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<!-- Lout Request -->
+	<xsd:element name="EducanetLogoutRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+
+				<xsd:element name="userId" type="xsd:long" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="EducanetLogoutResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+
+	<xsd:element name="ListGeneralUserRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="PageNumber" type="xsd:int" />
+				<xsd:element name="PageSize" type="xsd:int" />
+				<xsd:element name="OrderBy" type="xsd:string" />
+				<xsd:element name="OrderDir" type="common:SortDirection"
+					block="#all" />
+				<xsd:element name="Orgname" type="xsd:string" />
+				<xsd:element name="Locked" type="common:AUTHORITY" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="ListGeneralUserResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="Results">
+					<xsd:complexType>
+						<xsd:sequence>
+							<xsd:element name="User" type="tns:ListUserRef"
+								minOccurs="0" maxOccurs="unbounded" />
+						</xsd:sequence>
+					</xsd:complexType>
+				</xsd:element>
+				<xsd:element name="TotalResults" type="xsd:long" />
+				<xsd:element name="TotalPages" type="xsd:long" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:complexType name="ListUserRef">
+		<xsd:complexContent>
+			<xsd:extension base="tns:UserNew">
+				<xsd:sequence>
+					<xsd:any namespace="##targetNamespace"
+						processContents="strict" minOccurs="0" maxOccurs="unbounded">
+						<xsd:annotation>
+							<xsd:appinfo>
+								<jaxb:property name="anyNs" />
+							</xsd:appinfo>
+						</xsd:annotation>
+					</xsd:any>
+					<xsd:any namespace="##other" processContents="lax"
+						minOccurs="0" maxOccurs="unbounded" />
+				</xsd:sequence>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+
+	<xsd:complexType name="ListUserEdulink">
+		<xsd:complexContent>
+			<xsd:extension base="tns:UserEdulink">
+				<xsd:sequence>
+					<xsd:any namespace="##targetNamespace"
+						processContents="strict" minOccurs="0" maxOccurs="unbounded">
+						<xsd:annotation>
+							<xsd:appinfo>
+								<jaxb:property name="anyNs" />
+							</xsd:appinfo>
+						</xsd:annotation>
+					</xsd:any>
+					<xsd:any namespace="##other" processContents="lax"
+						minOccurs="0" maxOccurs="unbounded" />
+				</xsd:sequence>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+
+	<xsd:complexType name="ListUserRef1">
+		<xsd:complexContent>
+			<xsd:extension base="tns:UserNew1">
+				<xsd:sequence>
+					<xsd:any namespace="##targetNamespace"
+						processContents="strict" minOccurs="0" maxOccurs="unbounded">
+						<xsd:annotation>
+							<xsd:appinfo>
+								<jaxb:property name="anyNs" />
+							</xsd:appinfo>
+						</xsd:annotation>
+					</xsd:any>
+					<xsd:any namespace="##other" processContents="lax"
+						minOccurs="0" maxOccurs="unbounded" />
+				</xsd:sequence>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<xsd:complexType name="UserNew">
+		<xsd:sequence>
+			<xsd:element name="id" type="xsd:long" />
+			<xsd:element name="firstName" type="xsd:string" />
+			<xsd:element name="middleName" type="xsd:string" />
+			<xsd:element name="lastName" type="xsd:string" />
+			<xsd:element name="screenname" type="xsd:string" />
+			<xsd:element name="emailAdress" type="xsd:string" />
+			<xsd:element name="validityassistant" type="xsd:string" />
+			<xsd:element name="languageId" type="xsd:string" />
+			<xsd:element name="timeZone" type="xsd:string" />
+			<xsd:element name="agreedToTermsOfUse" type="xsd:boolean" />
+			<xsd:element name="status" type="xsd:boolean" />
+			<xsd:element name="birthDate" type="xsd:date" />
+			<xsd:element name="birthPlace" type="xsd:string" />
+			<xsd:element name="age" type="xsd:int" />
+			<xsd:element name="birthDateString" type="xsd:string" />
+			<xsd:element name="gender" type="xsd:string" />
+			<xsd:element name="photo" type="xsd:base64Binary" />
+			<xsd:element name="photoName" type="xsd:string" />
+			<xsd:element name="Lockout" type="xsd:boolean" />
+			<xsd:element name="Motpass" type="xsd:string" />
+			<xsd:element name="Login" type="xsd:string" />
+			<xsd:element name="LoginCount" type="xsd:int" />
+			<xsd:element name="LastLoginDate" type="xsd:string" />
+			<xsd:element name="LastFailedLoginDate" type="xsd:string" />
+			<xsd:element name="arabeName" type="xsd:string" />
+			<xsd:element name="refName" type="xsd:string" />
+			<xsd:element name="creationDate" type="xsd:date" />
+			<xsd:element name="reglement" type="xsd:string" />
+			<xsd:element name="errorId" type="xsd:int" />
+			<xsd:element name="errorMsg" type="xsd:string" />
+			<xsd:element name="urlpw" type="xsd:string" />	
+			<xsd:element name="couverturePhoto" type="xsd:string" />
+			<xsd:element name="pathPhoto" type="xsd:string" />
+			<xsd:element name="roles">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="role" type="role:Role"
+							minOccurs="0" maxOccurs="unbounded" block="#all" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="phones">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="phone" type="phone:Phone"
+							minOccurs="0" maxOccurs="unbounded" block="#all" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="organizations">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="Organization"
+							type="tns:Organization" minOccurs="0" maxOccurs="unbounded"
+							block="#all" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="UserNew1">
+		<xsd:sequence>
+			<xsd:element name="id" type="xsd:long" />
+			<xsd:element name="firstName" type="xsd:string" />
+			<xsd:element name="middleName" type="xsd:string" />
+			<xsd:element name="lastName" type="xsd:string" />
+
+			<xsd:element name="errorId" type="xsd:int" />
+			<xsd:element name="errorMsg" type="xsd:string" />
+			<xsd:element name="roles">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="role" type="role:Role"
+							minOccurs="0" maxOccurs="unbounded" block="#all" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="phones">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="phone" type="phone:Phone"
+							minOccurs="0" maxOccurs="unbounded" block="#all" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="organizations">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="Organization"
+							type="tns:Organization" minOccurs="0" maxOccurs="unbounded"
+							block="#all" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:element name="GrantAuthorityUserRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="Orgname" type="xsd:string" />
+				<xsd:element name="FeeId" type="xsd:long" />
+				<xsd:element name="Lockout" type="xsd:boolean" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="GrantAuthorityUserResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="User" type="tns:User" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<!-- RESET OF PASSWORD -->
+
+	<xsd:element name="FindUSersRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="phone" type="xsd:string" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="FindUSersResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="Users">
+					<xsd:complexType>
+						<xsd:sequence>
+							<xsd:element name="User" type="tns:ListUserRef"
+								minOccurs="0" maxOccurs="unbounded" block="#all" />
+						</xsd:sequence>
+					</xsd:complexType>
+				</xsd:element>
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+
+	<xsd:element name="FindUSerRolesRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="id" type="xsd:long" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="FindUSerRolesResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="Users">
+					<xsd:complexType>
+						<xsd:sequence>
+							<xsd:element name="User" type="tns:ListUserRef1"
+								minOccurs="0" maxOccurs="unbounded" block="#all" />
+						</xsd:sequence>
+					</xsd:complexType>
+				</xsd:element>
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="SearchUsersRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="OrgId" type="xsd:long" />
+				<xsd:element name="Login" type="xsd:string" />
+				<xsd:element name="Name" type="xsd:string" />
+				<xsd:element name="Role" type="xsd:long" />
+				<xsd:element name="Phone" type="xsd:string" />
+				<xsd:element name="PageNumber" type="xsd:int" />
+				<xsd:element name="PageSize" type="xsd:int" />
+				<xsd:element name="OrderBy" type="xsd:string" />
+				<xsd:element name="OrderDir" type="common:SortDirection"
+					block="#all" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="SearchUsersResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="Users">
+					<xsd:complexType>
+						<xsd:sequence>
+							<xsd:element name="User" type="tns:ListUserRef"
+								minOccurs="0" maxOccurs="unbounded" block="#all" />
+						</xsd:sequence>
+					</xsd:complexType>
+				</xsd:element>
+				<xsd:element name="TotalResults" type="xsd:long" />
+				<xsd:element name="TotalPages" type="xsd:int" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+
+
+	<xsd:element name="GrantAuthoritySpecificUserRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="userId" type="xsd:long" />
+				<xsd:element name="Lock" type="xsd:boolean" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="GrantAuthoritySpecificUserResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="User" type="tns:User" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+
+
+
+
+
+
+
+
+
+	<xsd:element name="ResetUSersRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="UserId" type="xsd:long" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="ResetUSersResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="User" type="tns:UserNew" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="GetSpecificUserRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="id" type="xsd:long" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="GetSpecificUserResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="User" type="tns:UserNew" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+
+	<xsd:element name="CheckFirstLoginRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="id" type="xsd:long" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="CheckFirstLoginResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="FirstLogin" type="xsd:boolean" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="CheckMailAdressRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="Mail" type="xsd:string" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="CheckMailAdressResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="Exist" type="xsd:boolean" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+
+	<xsd:element name="ForgottenPasswordRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="Login" type="xsd:string" />
+				<xsd:element name="PhoneNumber" type="xsd:string" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="ForgottenPasswordResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="PasswordReset" type="xsd:boolean" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+
+
+	<xsd:element name="ForgottenPasswordParentRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="Login" type="xsd:string" />
+				<xsd:element name="PhoneNumber" type="xsd:string" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="ForgottenPasswordParentResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="PasswordReset" type="xsd:boolean" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="GetUserDetailsRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="id" type="xsd:long" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="GetUserDetailsResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="User" type="tns:UserNew" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+
+	<xsd:element name="GetUserIncRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="id" type="xsd:long" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="GetUserIncResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="User" type="tns:Usernew3" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+
+
+	<xsd:element name="UpdateCredentialsRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="Id" type="xsd:long" />
+				<xsd:element name="FirstName" type="xsd:string" />
+				<xsd:element name="LastName" type="xsd:string" />
+				<xsd:element name="RefName" type="xsd:string" />
+				<xsd:element name="Login" type="xsd:string" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="UpdateCredentialsResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+
+	<xsd:element name="GetUserByLoginRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="login" type="xsd:string" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="GetUserByLoginResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="User" type="tns:UserNew" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+
+	<xsd:element name="GetUserPwRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="id" type="xsd:long" />
+				<xsd:element name="password" type="xsd:string" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="GetUserPwResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="User" type="tns:UserNew" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="GetUserOrganizationRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="organizationName" type="xsd:string" />
+				<xsd:element name="creationDate" type="xsd:date" />
+				<xsd:element name="roleid" type="xsd:long" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="GetUserOrganizationResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="Users">
+					<xsd:complexType>
+						<xsd:sequence>
+							<xsd:element name="User" type="tns:ListUsers"
+								minOccurs="0" maxOccurs="unbounded" block="#all" />
+						</xsd:sequence>
+					</xsd:complexType>
+				</xsd:element>
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:complexType name="ListUsers">
+		<xsd:complexContent>
+			<xsd:extension base="tns:UserOrganization">
+				<xsd:sequence>
+					<xsd:any namespace="##targetNamespace"
+						processContents="strict" minOccurs="0" maxOccurs="unbounded">
+						<xsd:annotation>
+							<xsd:appinfo>
+								<jaxb:property name="anyNs" />
+							</xsd:appinfo>
+						</xsd:annotation>
+					</xsd:any>
+					<xsd:any namespace="##other" processContents="lax"
+						minOccurs="0" maxOccurs="unbounded" />
+				</xsd:sequence>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+	<xsd:complexType name="UserOrganization">
+		<xsd:sequence>
+			<xsd:element name="id" type="xsd:long" />
+			<xsd:element name="login" type="xsd:string" />
+			<xsd:element name="motpass" type="xsd:string" />
+			<xsd:element name="creationDate" type="xsd:date" />
+			<xsd:element name="validityassistant" type="xsd:string" />
+			<xsd:element name="emailAdress" type="xsd:string" />
+			<xsd:element name="firstName" type="xsd:string" />
+			<xsd:element name="lastName" type="xsd:string" />
+			<xsd:element name="refName" type="xsd:string" />
+			<xsd:element name="arabeName" type="xsd:string" />
+			<xsd:element name="errorId" type="xsd:int" />
+			<xsd:element name="urlpw" type="xsd:string" />	
+			<xsd:element name="errorMsg" type="xsd:string" />
+			<xsd:element name="phones">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="phone" type="phone:Phone"
+							minOccurs="0" maxOccurs="unbounded" block="#all" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="roles">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="role" type="role:Role"
+							minOccurs="0" maxOccurs="unbounded" block="#all" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:element name="GetUserLoginAndPwRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="login" type="xsd:string" />
+				<xsd:element name="password" type="xsd:string" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="GetUserLoginAndPwResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="User" type="tns:UserNew" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="UpdateTypeDeviceRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="Iduser" type="xsd:long" />
+				<xsd:element name="typedevice" type="xsd:int" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="UpdateTypeDeviceResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="User" type="tns:UserFrais" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="ListUserRoleOrganizationRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="organizationName" type="xsd:string" />
+				<xsd:element name="roleid" type="xsd:long" />
+				<xsd:element name="typedevice" type="xsd:int" />
+				<xsd:element name="agreedToTermsOfUse"
+					type="xsd:boolean" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="ListUserRoleOrganizationResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="Users">
+					<xsd:complexType>
+						<xsd:sequence>
+							<xsd:element name="User"
+								type="tns:ListUsersConnected" minOccurs="0"
+								maxOccurs="unbounded" block="#all" />
+						</xsd:sequence>
+					</xsd:complexType>
+				</xsd:element>
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:complexType name="ListUsersConnected">
+		<xsd:complexContent>
+			<xsd:extension base="tns:UserConnected">
+				<xsd:sequence>
+					<xsd:any namespace="##targetNamespace"
+						processContents="strict" minOccurs="0" maxOccurs="unbounded">
+						<xsd:annotation>
+							<xsd:appinfo>
+								<jaxb:property name="anyNs" />
+							</xsd:appinfo>
+						</xsd:annotation>
+					</xsd:any>
+					<xsd:any namespace="##other" processContents="lax"
+						minOccurs="0" maxOccurs="unbounded" />
+				</xsd:sequence>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+	<xsd:complexType name="UserConnected">
+		<xsd:sequence>
+			<xsd:element name="id" type="xsd:long" />
+			<xsd:element name="login" type="xsd:string" />
+			<xsd:element name="motpass" type="xsd:string" />
+			<xsd:element name="creationDate" type="xsd:date" />
+			<xsd:element name="validityassistant" type="xsd:string" />
+			<xsd:element name="emailAdress" type="xsd:string" />
+
+			<xsd:element name="firstName" type="xsd:string" />
+			<xsd:element name="lastName" type="xsd:string" />
+			<xsd:element name="errorId" type="xsd:int" />
+			<xsd:element name="errorMsg" type="xsd:string" />
+
+			<xsd:element name="phones">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="phone" type="phone:Phone"
+							minOccurs="0" maxOccurs="unbounded" block="#all" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:element name="UpdatePasswordRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="Iduser" type="xsd:long" />
+				<xsd:element name="passwordEncrypted" type="xsd:boolean" />
+				<xsd:element name="Motpass" type="xsd:string" />
+				<xsd:element name="agreedToTermsOfUse"
+					type="xsd:boolean" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="UpdatePasswordResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="User" type="tns:UserFrais" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+
+
+
+
+	<xsd:element name="CreateNewAssistantRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="firstName" type="xsd:string" />
+				<xsd:element name="lastName" type="xsd:string" />
+				<xsd:element name="phone" type="xsd:string" />
+				<xsd:element name="organizationId" type="xsd:long" />
+				<xsd:element name="organizationName" type="xsd:string" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="CreateNewAssistantResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+
+				<xsd:element name="user" type="tns:UserNew" />
+
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+
+
+
+	<xsd:element name="RenistialisePasswordRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="id" type="xsd:long" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="RenistialisePasswordResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="User" type="tns:UserNew" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+
+
+
+	<xsd:element name="UpdateReglementUserRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="login" type="xsd:string" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="UpdateReglementUserResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="User" type="tns:UserMinimumStudent" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+
+
+
+
+
+
+	<xsd:element name="GetAllUserRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="listIdOrganization">
+					<xsd:complexType>
+						<xsd:sequence>
+							<xsd:element name="idsOrganization" type="xsd:long"
+								minOccurs="0" maxOccurs="unbounded" />
+						</xsd:sequence>
+					</xsd:complexType>
+				</xsd:element>
+				
+				<xsd:element name="listIdRole">
+					<xsd:complexType>
+						<xsd:sequence>
+							<xsd:element name="idsRole" type="xsd:long"
+								minOccurs="0" maxOccurs="unbounded" />
+						</xsd:sequence>
+					</xsd:complexType>
+				</xsd:element>
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="GetAllUserResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="Results">
+					<xsd:complexType>
+						<xsd:sequence>
+							<xsd:element name="user" type="tns:ListUserEdulink"
+								minOccurs="0" maxOccurs="unbounded" />
+						</xsd:sequence>
+					</xsd:complexType>
+				</xsd:element>
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+
+
+
+
+
+	<xsd:element name="UpdateUserPhotoPathRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="id" type="xsd:long" />
+				<xsd:element name="photo" type="xsd:string" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="UpdateUserPhotoPathResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="User" type="tns:User" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	
+	
+	
+	
+	
+	
+	
+	
+	<xsd:element name="UpdateUserCouvertureRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="id" type="xsd:long" />
+				<xsd:element name="couverture" type="xsd:string" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="UpdateUserCouvertureResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="User" type="tns:User" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	
+	
+	
+	
+	
+	<xsd:element name="GetUserKissatiRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="login" type="xsd:string" />
+				<xsd:element name="password" type="xsd:string" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="GetUserKissatiResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="User" type="tns:UserNew" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+	<xsd:element name="GetAllUserChatRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+			<xsd:element name="roleCall" type="xsd:long" />
+			<xsd:element name="idUser" type="xsd:long" />
+				<xsd:element name="listIdOrganization">
+					<xsd:complexType>
+						<xsd:sequence>
+							<xsd:element name="idsOrganization" type="xsd:long"
+								minOccurs="0" maxOccurs="unbounded" />
+						</xsd:sequence>
+					</xsd:complexType>
+				</xsd:element>
+				
+				<xsd:element name="listIdRole">
+					<xsd:complexType>
+						<xsd:sequence>
+							<xsd:element name="idsRole" type="xsd:long"
+								minOccurs="0" maxOccurs="unbounded" />
+						</xsd:sequence>
+					</xsd:complexType>
+				</xsd:element>
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="GetAllUserChatResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="Results">
+					<xsd:complexType>
+						<xsd:sequence>
+							<xsd:element name="user" type="tns:ListUserEdulink"
+								minOccurs="0" maxOccurs="unbounded" />
+						</xsd:sequence>
+					</xsd:complexType>
+				</xsd:element>
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+
+
+	
+	
+	
+	<xsd:element name="ListUserToSiwtchAccountRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+			<xsd:element name="phone" type="xsd:string" />	
+			<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="ListUserToSiwtchAccountResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="Results">
+					<xsd:complexType>
+						<xsd:sequence>
+							<xsd:element name="user" type="tns:ListUserSwitchAccount"
+								minOccurs="0" maxOccurs="unbounded" />
+						</xsd:sequence>
+					</xsd:complexType>
+				</xsd:element>
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	
+	
+	
+	
+	
+	
+	<xsd:element name="GetUserByLoginAndPasswordByAdminRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="login" type="xsd:string" />
+				<xsd:element name="password" type="xsd:string" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="GetUserByLoginAndPasswordByAdminResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="user" type="tns:UserNew" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	
+	
+	
+	<xsd:element name="GetUserByurlpwRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="urllogin" type="xsd:string" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="GetUserByurlpwResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="User" type="tns:Usernew3" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	
+	
+	
+	
+		<xsd:element name="UpdateURLpwofUserRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="id" type="xsd:long" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="UpdateURLpwofUserResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="User" type="tns:Usernew3" />
+				<xsd:any namespace="##targetNamespace"
+					processContents="strict" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:appinfo>
+							<jaxb:property name="anyNs" />
+						</xsd:appinfo>
+					</xsd:annotation>
+				</xsd:any>
+				<xsd:any namespace="##other" processContents="lax"
+					minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	
+
+
+</xsd:schema>
